@@ -21,13 +21,14 @@
       --forest-deep: #0b2017;
       --gold: #c6964b;
       --gold-bright: #e4c385;
+      --max: 1180px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --shadow-sm: 0 6px 20px rgba(18, 49, 36, 0.06);
       --shadow-md: 0 14px 34px rgba(18, 49, 36, 0.11);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       margin: 0;
@@ -37,6 +38,8 @@
       font-size: 17px;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      overflow-wrap: anywhere;
     }
 
     html[dir="ltr"] body {
@@ -67,9 +70,9 @@
 
     .wrap {
       width: 100%;
-      max-width: none;
+      max-width: var(--max);
       margin: 0 auto;
-      padding: 0 clamp(20px, 3.2vw, 48px);
+      padding: 0 28px;
     }
 
     /* Sticky header with Egypt Apparel crest */
@@ -196,12 +199,6 @@
       border-bottom-color: var(--gold-bright);
     }
 
-    .primary-nav a:focus-visible {
-      outline: 2px solid var(--gold-bright);
-      outline-offset: 6px;
-      color: var(--gold-bright);
-    }
-
     .header-right {
       display: flex;
       align-items: center;
@@ -247,7 +244,7 @@
 
     .drawer-inner {
       display: grid;
-      padding: 12px clamp(20px, 3.2vw, 48px) 20px;
+      padding: 12px 28px 20px;
     }
 
     .drawer-inner a {
@@ -277,7 +274,7 @@
       line-height: 1.18;
       font-weight: 800;
       color: #ffffff;
-      max-width: none;
+      max-width: 22ch;
       letter-spacing: -0.01em;
     }
 
@@ -299,7 +296,7 @@
 
     p {
       margin: 0 0 16px;
-      max-width: none;
+      max-width: 60ch;
       font-size: 17.5px;
     }
 
@@ -358,7 +355,7 @@
 
     .hero-copy p {
       color: rgba(246, 244, 238, 0.9);
-      max-width: none;
+      max-width: 56ch;
       font-size: 18px;
     }
 
@@ -456,13 +453,12 @@
     }
 
     .hero-logo-tagline {
-      width: 100%;
       padding-top: 14px;
       border-top: 1px solid rgba(228, 195, 133, 0.3);
       font-size: 16px;
       font-weight: 700;
       color: var(--gold-bright);
-      max-width: none;
+      max-width: 34ch;
     }
 
     .hero-floor-strip {
@@ -686,51 +682,6 @@
       cursor: pointer;
     }
 
-    /* Band 4b: ISO Certificate */
-    .iso-card {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 24px;
-      align-items: center;
-      margin-top: 28px;
-      padding: 24px 28px;
-      background: var(--surface);
-      border: 1.5px solid var(--line-strong);
-      border-inline-start: 5px solid var(--gold);
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
-    }
-
-    .iso-card:hover {
-      border-color: var(--gold);
-      box-shadow: var(--shadow-md);
-    }
-
-    .iso-icon {
-      width: 112px;
-      height: 112px;
-      flex: 0 0 112px;
-      display: block;
-    }
-
-    .iso-icon svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .iso-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--forest);
-    }
-
     /* Band 5: Standout Story band */
     .band-story {
       background: var(--forest);
@@ -745,7 +696,7 @@
     .band-story p {
       color: rgba(246, 244, 238, 0.92);
       font-size: 20px;
-      max-width: none;
+      max-width: 54ch;
     }
 
     .story-close {
@@ -895,6 +846,8 @@
     }
 
     .lightbox-img-wrap img {
+      width: 100%;
+      height: auto;
       object-fit: contain;
       max-height: 76vh;
     }
@@ -906,9 +859,96 @@
         display: none;
       }
 
+      .header-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        min-height: 66px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+
+      .header-left {
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .brand-crest {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+      }
+
+      .wordmark {
+        font-size: 15.5px;
+      }
+
+      html[dir="ltr"] .wordmark {
+        font-size: 13.5px;
+        letter-spacing: 0.03em;
+      }
+
+      .header-right {
+        gap: 6px;
+      }
+
+      .menu-toggle,
+      .lang-toggle {
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+
+      .btn-quote {
+        padding: 7px 11px;
+        font-size: 12.5px;
+      }
+
+      .band {
+        padding: 48px 0;
+      }
+
       .hero-takeover {
         min-height: auto;
-        padding: 44px 0;
+        padding: 36px 0 42px;
+      }
+
+      .hero-takeover::before {
+        inset: 10px;
+      }
+
+      .hero-copy p {
+        font-size: 16px;
+      }
+
+      .hero-actions {
+        margin-top: 20px;
+        gap: 10px;
+      }
+
+      .btn-gold,
+      .btn-ghost-light {
+        width: 100%;
+        text-align: center;
+        padding: 12px 18px;
+        font-size: 15px;
+      }
+
+      .hero-emblem-card {
+        padding: 24px 18px;
+        gap: 12px;
+      }
+
+      .hero-main-crest {
+        width: min(156px, 44vw);
+      }
+
+      .hero-floor-strip {
+        grid-template-columns: 64px 1fr;
+        gap: 10px;
+      }
+
+      .hero-floor-thumb {
+        width: 64px;
+        height: 46px;
       }
 
       .hero-stage,
@@ -917,16 +957,70 @@
       .zone-grid,
       .iso-card,
       .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .plant-block {
+        padding: 16px;
       }
 
       .program-row {
-        grid-template-columns: 52px 1fr;
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 12px 14px;
+        padding: 20px 12px;
+      }
+
+      .program-num {
+        font-size: 22px;
       }
 
       .program-row .photo {
-        grid-column: 2;
-        max-width: 360px;
+        grid-column: 1 / -1;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .iso-card {
+        padding: 18px;
+        gap: 14px;
+        justify-items: start;
+      }
+
+      .iso-icon {
+        width: 84px;
+        height: 84px;
+        flex: 0 0 84px;
+      }
+
+      .iso-meta {
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+      }
+
+      .band-story p {
+        font-size: 17px;
+      }
+
+      .story-close {
+        font-size: 19px;
+      }
+
+      .site-footer {
+        padding: 40px 0 28px;
+      }
+
+      .footer-crest {
+        width: 58px;
+        height: 58px;
+        flex: 0 0 58px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .btn-quote {
+        display: none;
       }
     }
 
@@ -973,7 +1067,7 @@
 
       <nav class="primary-nav" aria-label="Primary">
         <a href="#departments" data-i18n="navBuild">ماذا نصنّع</a>
-        <a href="#process" data-i18n="navWork">كيف نعمل</a>
+        <a href="#process" aria-current="page" data-i18n="navWork">كيف نعمل</a>
         <a href="#quality" data-i18n="navQuality">الجودة</a>
         <a href="#contact" data-i18n="navStart">ابدأ طلبك</a>
       </nav>
@@ -1186,7 +1280,7 @@
       </div>
     </section>
 
-    <section class="band band-surface" id="quality">
+    <section class="band" id="quality">
       <div class="wrap">
         <div class="reveal">
           <h2 data-i18n="qTitle">الجودة</h2>
@@ -1245,41 +1339,6 @@
               <span data-i18n="z3R">تجهيز للشحن</span>
             </figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-surface" id="iso">
-      <div class="wrap">
-        <div class="reveal">
-          <h2 data-i18n="isoTitle">شهادة الأيزو (ISO)</h2>
-          <p data-i18n="isoP1">
-            تعمل خطوط الإنتاج وفق نظام إدارة جودة موثّق يدعم الاتساق التشغيلي، وتتبع الخامات، والالتزام بالمعايير المعتمدة من العينة حتى التسليم.
-          </p>
-        </div>
-
-        <div class="iso-card reveal" style="--d: 60ms;">
-          <span class="iso-icon" aria-hidden="true">
-            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ISO certification icon">
-              <circle cx="60" cy="60" r="54" fill="#123124" stroke="#c6964b" stroke-width="3"/>
-              <circle cx="60" cy="60" r="46" fill="none" stroke="#e4c385" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <polygon points="60,18 65,26 75,24 72,34 81,38 74,45 79,53 70,56 71,66 62,64 60,74 58,64 49,66 50,56 41,53 46,45 39,38 48,34 45,24 55,26" fill="none" stroke="#e4c385" stroke-width="1.6" stroke-linejoin="round" opacity="0.45"/>
-              <text x="60" y="64" text-anchor="middle" fill="#e4c385" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="1.5">ISO</text>
-              <line x1="34" y1="74" x2="86" y2="74" stroke="#c6964b" stroke-width="1.4"/>
-              <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.9">CERTIFIED</text>
-            </svg>
-          </span>
-          <div>
-            <h3 data-i18n="isoCardTitle">نظام إدارة الجودة والامتثال التشغيلي</h3>
-            <p data-i18n="isoCardBody">
-              توثيق إجراءات الفحص والمطابقة، وضبط مسار الجودة والأوديت والمكواة والتعبئة لتلبية متطلبات العملاء المحليين والدوليين.
-            </p>
-            <div class="iso-meta">
-              <span data-i18n="isoTag1">معايير جودة موثّقة</span>
-              <span data-i18n="isoTag2">تتبع من العينة للشحن</span>
-              <span data-i18n="isoTag3">جاهزية للتصدير والسوق المحلي</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1423,13 +1482,6 @@
           z2R: "كي وتشطيب",
           z3L: "قسم التعبئة",
           z3R: "تجهيز للشحن",
-          isoTitle: "شهادة الأيزو (ISO)",
-          isoP1: "تعمل خطوط الإنتاج وفق نظام إدارة جودة موثّق يدعم الاتساق التشغيلي، وتتبع الخامات، والالتزام بالمعايير المعتمدة من العينة حتى التسليم.",
-          isoCardTitle: "نظام إدارة الجودة والامتثال التشغيلي",
-          isoCardBody: "توثيق إجراءات الفحص والمطابقة، وضبط مسار الجودة والأوديت والمكواة والتعبئة لتلبية متطلبات العملاء المحليين والدوليين.",
-          isoTag1: "معايير جودة موثّقة",
-          isoTag2: "تتبع من العينة للشحن",
-          isoTag3: "جاهزية للتصدير والسوق المحلي",
           storyTitle: "قصتنا",
           storyBody: "شريكك الإستراتيجي في تصنيع الجودة وتطوير العلامات التجارية العالمية والمحلية — بجمع دقة الصناعة المصرية مع إدارة إنتاج منظمة من العينة حتى الشحن.",
           storyClose: "هكذا نعمل.",
@@ -1494,13 +1546,6 @@
           z2R: "Pressing",
           z3L: "Packing Department",
           z3R: "Ship-ready",
-          isoTitle: "ISO Certification",
-          isoP1: "Production lines operate under a documented quality management system supporting operational consistency, material traceability, and adherence to standards from sample to dispatch.",
-          isoCardTitle: "Quality Management & Operational Compliance",
-          isoCardBody: "Documented inspection and conformance procedures across audit, repairs, ironing, and packing to meet local and international buyer requirements.",
-          isoTag1: "Documented quality standards",
-          isoTag2: "Sample-to-shipment traceability",
-          isoTag3: "Local & export ready",
           storyTitle: "Our story",
           storyBody: "Your strategic partner in manufacturing quality and developing global and local brands — pairing Egyptian textile craft with organized execution from sample to dispatch.",
           storyClose: "That's how we work.",
@@ -1530,35 +1575,6 @@
           : "Stage " + activeStep + " / 05";
       }
 
-      function setActiveNav(id) {
-        navLinks.forEach(function (a) {
-          const match = Boolean(id) && a.getAttribute("href") === id;
-          a.classList.toggle("is-active", match);
-          if (match) {
-            a.setAttribute("aria-current", "page");
-          } else {
-            a.removeAttribute("aria-current");
-          }
-        });
-      }
-
-      function syncActiveNav() {
-        const marker = window.scrollY + header.offsetHeight + 120;
-        let currentId = "";
-        navLinks.forEach(function (a) {
-          const href = a.getAttribute("href");
-          const target = href ? document.querySelector(href) : null;
-          if (target && target.offsetTop <= marker) {
-            currentId = href;
-          }
-        });
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-          const last = navLinks[navLinks.length - 1];
-          if (last) currentId = last.getAttribute("href") || currentId;
-        }
-        setActiveNav(currentId);
-      }
-
       function applyLang(next) {
         lang = next;
         document.documentElement.lang = next;
@@ -1585,17 +1601,10 @@
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
         progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
-        syncActiveNav();
       }
 
       window.addEventListener("scroll", updateScrollUI, { passive: true });
       updateScrollUI();
-
-      navLinks.forEach(function (a) {
-        a.addEventListener("click", function () {
-          setActiveNav(a.getAttribute("href") || "");
-        });
-      });
 
       menuToggle.addEventListener("click", function () {
         const open = menuToggle.getAttribute("aria-expanded") === "true";
@@ -1632,6 +1641,20 @@
           });
         }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 });
         steps.forEach(function (s) { stepIO.observe(s); });
+
+        const navIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const id = "#" + entry.target.id;
+            navLinks.forEach(function (a) {
+              a.classList.toggle("is-active", a.getAttribute("href") === id);
+            });
+          });
+        }, { rootMargin: "-30% 0px -55% 0px" });
+        navLinks.forEach(function (a) {
+          const target = document.querySelector(a.getAttribute("href"));
+          if (target) navIO.observe(target);
+        });
       } else {
         reveals.forEach(function (el) { el.classList.add("is-visible"); });
       }
