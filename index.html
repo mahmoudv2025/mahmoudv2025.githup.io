@@ -958,6 +958,7 @@
       }
 
       .hero-emblem-card {
+        order: -1;
         padding: 24px 18px;
         gap: 12px;
       }
@@ -1054,13 +1055,6 @@
       .reveal { opacity: 1; transform: none; transition: none; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
-    @media (max-width: 960px) {
-  .hero-emblem-card {
-    order: -1;
-    padding: 24px 18px;
-    gap: 12px;
-  }
-}
   </style>
 </head>
 <body id="top">
@@ -1099,7 +1093,7 @@
 
       <nav class="primary-nav" aria-label="Primary">
         <a href="#departments" data-i18n="navBuild">ماذا نصنّع</a>
-        <a href="#process" aria-current="page" data-i18n="navWork">كيف نعمل</a>
+        <a href="#process" data-i18n="navWork">كيف نعمل</a>
         <a href="#quality" data-i18n="navQuality">الجودة</a>
         <a href="#contact" data-i18n="navStart">ابدأ طلبك</a>
       </nav>
@@ -1140,7 +1134,7 @@
           </div>
         </div>
 
-        <div class="hero-emblem-card reveal" style="--d: 80ms;">
+        <div class="hero-emblem-card reveal" style="--d: 0ms;">
           <span class="hero-main-crest"><svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Egypt Apparel logo">
   <circle cx="110" cy="110" r="106" fill="#0d261b" stroke="#d8b574" stroke-width="3"/>
   <circle cx="110" cy="110" r="97" fill="none" stroke="#c6964b" stroke-width="1.4"/>
@@ -1674,19 +1668,46 @@
         }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 });
         steps.forEach(function (s) { stepIO.observe(s); });
 
-        const navIO = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            const id = "#" + entry.target.id;
-            navLinks.forEach(function (a) {
-              a.classList.toggle("is-active", a.getAttribute("href") === id);
-            });
+        const navTargets = navLinks
+          .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+          .filter(Boolean);
+
+        function setActiveNav(id) {
+          navLinks.forEach(function (a) {
+            const match = Boolean(id) && a.getAttribute("href") === id;
+            a.classList.toggle("is-active", match);
+            if (match) {
+              a.setAttribute("aria-current", "location");
+            } else {
+              a.removeAttribute("aria-current");
+            }
           });
-        }, { rootMargin: "-30% 0px -55% 0px" });
-        navLinks.forEach(function (a) {
-          const target = document.querySelector(a.getAttribute("href"));
-          if (target) navIO.observe(target);
-        });
+        }
+
+        function syncActiveNav() {
+          const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+          if (atBottom && document.getElementById("contact")) {
+            setActiveNav("#contact");
+            return;
+          }
+          const probe = window.innerHeight * 0.35;
+          let current = null;
+          navTargets.forEach(function (sec) {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top <= probe && rect.bottom >= probe) {
+              current = "#" + sec.id;
+            }
+          });
+          setActiveNav(current);
+        }
+
+        const navIO = new IntersectionObserver(function () {
+          syncActiveNav();
+        }, { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.25, 0.5] });
+
+        navTargets.forEach(function (target) { navIO.observe(target); });
+        window.addEventListener("scroll", syncActiveNav, { passive: true });
+        syncActiveNav();
       } else {
         reveals.forEach(function (el) { el.classList.add("is-visible"); });
       }
