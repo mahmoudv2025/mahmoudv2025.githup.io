@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كيف نعمل | تصنيع الملابس الجاهزة | إيجبت أباريل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-soft: #ede9df;
+      --ink: #121613;
+      --muted: #464e48;
+      --line: #d6d2c7;
+      --line-strong: #bab4a5;
+      --forest: #123124;
+      --forest-mid: #173d2d;
+      --forest-deep: #0b2017;
+      --gold: #c6964b;
+      --gold-bright: #e4c385;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-sm: 0 6px 20px rgba(18, 49, 36, 0.06);
+      --shadow-md: 0 14px 34px rgba(18, 49, 36, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Cairo", "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="ltr"] body {
+      font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.66;
+    }
+
+    a { color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Top scroll progress hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      transform-origin: 100% 50%;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    html[dir="ltr"] .scroll-progress {
+      transform-origin: 0% 50%;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: none;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 3.2vw, 48px);
+    }
+
+    /* Sticky header with Egypt Apparel crest */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 32, 23, 0.96);
+      color: #f6f4ee;
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid rgba(228, 195, 133, 0.35);
+      transition: box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: var(--gold);
+      box-shadow: 0 10px 28px rgba(11, 32, 23, 0.34);
+    }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+      min-height: 78px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-toggle,
+    .lang-toggle {
+      appearance: none;
+      border: 1.5px solid rgba(228, 195, 133, 0.5);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .menu-toggle:hover,
+    .lang-toggle:hover {
+      border-color: var(--gold-bright);
+      color: var(--forest-deep);
+      background: var(--gold-bright);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-crest {
+      width: 50px;
+      height: 50px;
+      flex: 0 0 50px;
+      display: block;
+    }
+
+    .brand-crest svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.15;
+    }
+
+    .wordmark {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    html[dir="ltr"] .wordmark {
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .wordmark-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(246, 244, 238, 0.82);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: rgba(246, 244, 238, 0.86);
+    }
+
+    .primary-nav a {
+      text-decoration: none;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .primary-nav a:hover,
+    .primary-nav a.is-active,
+    .primary-nav a[aria-current="page"] {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold-bright);
+    }
+
+    .primary-nav a:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 6px;
+      color: var(--gold-bright);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .header-phone {
+      text-decoration: none;
+      color: rgba(246, 244, 238, 0.92);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .header-phone:hover { color: var(--gold-bright); }
+
+    .btn-quote {
+      text-decoration: none;
+      padding: 10px 18px;
+      background: var(--gold);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--forest-deep);
+      font-size: 14.5px;
+      font-weight: 800;
+      transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .btn-quote:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .drawer {
+      display: none;
+      border-top: 1px solid rgba(228, 195, 133, 0.28);
+      background: var(--forest-deep);
+    }
+
+    .drawer.is-open { display: block; }
+
+    .drawer-inner {
+      display: grid;
+      padding: 12px clamp(20px, 3.2vw, 48px) 20px;
+    }
+
+    .drawer-inner a {
+      text-decoration: none;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 16px;
+      font-weight: 700;
+      color: #f6f4ee;
+    }
+
+    .drawer-inner a:last-child { border-bottom: 0; }
+
+    /* Sections */
+    .band {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .band-surface {
+      background: var(--surface);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 3.8vw, 46px);
+      line-height: 1.18;
+      font-weight: 800;
+      color: #ffffff;
+      max-width: none;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.22;
+      font-weight: 800;
+      color: var(--forest-deep);
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: clamp(19px, 1.8vw, 22px);
+      line-height: 1.32;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    p {
+      margin: 0 0 16px;
+      max-width: none;
+      font-size: 17.5px;
+    }
+
+    html[dir="ltr"] p {
+      font-size: 17px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Full-bleed green Hero combining the logo lockup and words into one layout */
+    .hero-takeover {
+      position: relative;
+      min-height: calc(100svh - 78px);
+      display: flex;
+      align-items: center;
+      padding: 56px 0;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(228, 195, 133, 0.16), transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(29, 91, 62, 0.45), transparent 48%),
+        linear-gradient(135deg, var(--forest-deep) 0%, var(--forest) 54%, var(--forest-mid) 100%);
+      color: #f6f4ee;
+      border-bottom: 3px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .hero-takeover::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(228, 195, 133, 0.22);
+      pointer-events: none;
+    }
+
+    .hero-stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy p {
+      color: rgba(246, 244, 238, 0.9);
+      max-width: none;
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      text-decoration: none;
+      padding: 13px 26px;
+      background: var(--gold);
+      border: 2px solid var(--gold-bright);
+      color: var(--forest-deep);
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-light {
+      display: inline-block;
+      text-decoration: none;
+      padding: 13px 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(228, 195, 133, 0.65);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(228, 195, 133, 0.16);
+      border-color: var(--gold-bright);
+    }
+
+    /* Unified emblem + brand words card inside the green hero */
+    .hero-emblem-card {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 36px 28px;
+      background: rgba(11, 32, 23, 0.62);
+      border: 1.5px solid rgba(228, 195, 133, 0.45);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-main-crest {
+      width: min(210px, 52vw);
+      aspect-ratio: 1 / 1;
+      display: block;
+    }
+
+    .hero-main-crest svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-logo-ar {
+      font-size: clamp(28px, 2.8vw, 36px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--gold-bright);
+    }
+
+    .hero-logo-en {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .hero-logo-sub {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(246, 244, 238, 0.85);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .hero-logo-tagline {
+      width: 100%;
+      padding-top: 14px;
+      border-top: 1px solid rgba(228, 195, 133, 0.3);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      max-width: none;
+    }
+
+    .hero-floor-strip {
+      margin-top: 8px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      align-items: center;
+      text-align: start;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(228, 195, 133, 0.25);
+    }
+
+    .hero-floor-thumb {
+      width: 76px;
+      height: 52px;
+      overflow: hidden;
+      border: 1px solid rgba(228, 195, 133, 0.4);
+    }
+
+    .hero-floor-meta {
+      display: grid;
+      line-height: 1.25;
+      font-size: 13px;
+    }
+
+    .hero-floor-meta strong {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero-floor-meta span {
+      color: rgba(246, 244, 238, 0.78);
+    }
+
+    /* Photos */
+    .photo {
+      margin: 0;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .photo:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .photo-box {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #e5e1d7;
+    }
+
+    .photo-box img {
+      transition: transform 0.6s var(--ease);
+    }
+
+    .photo:hover .photo-box img,
+    .program-row:hover .photo-box img {
+      transform: scale(1.035);
+    }
+
+    .photo figcaption {
+      padding: 11px 14px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .photo figcaption span:last-child {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Band 2 */
+    .plants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin: 28px 0;
+    }
+
+    .plant-block {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-top: 4px solid var(--forest);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plant-block .photo {
+      margin-bottom: 18px;
+      box-shadow: none;
+    }
+
+    .plants-closing {
+      padding: 18px 22px;
+      background: var(--surface-soft);
+      border-inline-start: 4px solid var(--gold);
+      font-weight: 700;
+      color: var(--forest-deep);
+      max-width: none;
+    }
+
+    /* Band 3: 01–05 + live stage counter */
+    .process-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .step-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      padding: 9px 16px;
+      border: 1.5px solid var(--gold);
+      background: var(--forest);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .program-list {
+      margin-top: 26px;
+      border-top: 2px solid var(--forest);
+    }
+
+    .program-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 78px 1fr 290px;
+      gap: 28px;
+      align-items: center;
+      padding: 28px 20px;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .program-row::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: 50% 0;
+      transition: transform 0.32s var(--ease);
+    }
+
+    .program-row:hover,
+    .program-row.is-current {
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .program-row:hover::before,
+    .program-row.is-current::before {
+      transform: scaleY(1);
+    }
+
+    .program-num {
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--line-strong);
+      transition: color 0.2s var(--ease);
+    }
+
+    .program-row:hover .program-num,
+    .program-row.is-current .program-num {
+      color: var(--forest);
+    }
+
+    /* Band 4: Quality + card grid + clickable floor gallery */
+    .points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0;
+    }
+
+    .point {
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-inline-start: 5px solid var(--forest);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .point:hover {
+      border-color: var(--line-strong);
+      border-inline-start-color: var(--gold);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .zone-grid .photo {
+      cursor: pointer;
+    }
+
+    /* Band 4b: ISO Certificate */
+    .iso-card {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 28px;
+      padding: 24px 28px;
+      background: var(--surface);
+      border: 1.5px solid var(--line-strong);
+      border-inline-start: 5px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .iso-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .iso-icon {
+      width: 112px;
+      height: 112px;
+      flex: 0 0 112px;
+      display: block;
+    }
+
+    .iso-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .iso-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    /* Band 5: Standout Story band */
+    .band-story {
+      background: var(--forest);
+      color: #f6f4ee;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .band-story h2 {
+      color: var(--gold-bright);
+    }
+
+    .band-story p {
+      color: rgba(246, 244, 238, 0.92);
+      font-size: 20px;
+      max-width: none;
+    }
+
+    .story-close {
+      margin-top: 22px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--forest-deep);
+      color: #f3f1eb;
+      padding: 60px 0 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(228, 195, 133, 0.22);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .footer-crest {
+      width: 78px;
+      height: 78px;
+      flex: 0 0 78px;
+    }
+
+    .footer-crest svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .footer-brand span {
+      display: block;
+      font-size: 13.5px;
+      color: rgba(243, 241, 235, 0.8);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .footer-grid h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: var(--gold-bright);
+    }
+
+    .footer-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 16px;
+      color: rgba(243, 241, 235, 0.92);
+    }
+
+    .footer-items a {
+      text-decoration: none;
+      border-bottom: 1.5px solid rgba(228, 195, 133, 0.4);
+    }
+
+    .footer-items a:hover { border-bottom-color: var(--gold-bright); }
+
+    .ltr-val {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: rgba(243, 241, 235, 0.76);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(11, 32, 23, 0.88);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox-panel {
+      width: min(880px, 100%);
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .lightbox-close {
+      background: var(--forest);
+      border: 1px solid var(--forest);
+      color: #ffffff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .lightbox-img-wrap {
+      max-height: 76vh;
+      overflow: hidden;
+      background: #171917;
+    }
+
+    .lightbox-img-wrap img {
+      object-fit: contain;
+      max-height: 76vh;
+    }
+
+    @media (max-width: 960px) {
+      .primary-nav,
+      .header-phone,
+      .wordmark-sub {
+        display: none;
+      }
+
+      .hero-takeover {
+        min-height: auto;
+        padding: 44px 0;
+      }
+
+      .hero-stage,
+      .plants-grid,
+      .points,
+      .zone-grid,
+      .iso-card,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .program-row {
+        grid-template-columns: 52px 1fr;
+      }
+
+      .program-row .photo {
+        grid-column: 2;
+        max-width: 360px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-row">
+      <div class="header-left">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteDrawer" data-i18n="menu">القائمة</button>
+        <a class="brand-link" href="#top">
+          <span class="brand-crest"><svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Egypt Apparel logo">
+  <circle cx="110" cy="110" r="106" fill="#0d261b" stroke="#d8b574" stroke-width="3"/>
+  <circle cx="110" cy="110" r="97" fill="none" stroke="#c6964b" stroke-width="1.4"/>
+  <path d="M72 95 A40 40 0 1 1 148 95" fill="none" stroke="#e4c385" stroke-width="3.2" stroke-linecap="round"/>
+  <polygon points="116,42 74,98 116,98" fill="#e2be78"/>
+  <polygon points="116,42 154,98 116,98" fill="#b4833f"/>
+  <g stroke="#0d261b" stroke-width="2">
+    <line x1="116" y1="64" x2="132" y2="64"/>
+    <line x1="116" y1="75" x2="139" y2="75"/>
+    <line x1="116" y1="86" x2="146" y2="86"/>
+  </g>
+  <path d="M58 102 Q92 84 128 97 Q148 104 164 96 Q142 112 108 107 Q80 103 58 102 Z" fill="#d8b574"/>
+  <path d="M62 106 Q95 92 132 103 Q148 107 162 101 Q138 114 104 110 Q78 108 62 106 Z" fill="#1d5b3e"/>
+  <text x="110" y="133" text-anchor="middle" fill="#e4c385" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16.5" font-weight="800" letter-spacing="1.2">EGYPT APPAREL</text>
+  <text x="110" y="149" text-anchor="middle" fill="#f3f1eb" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="9.2" font-weight="600">For Ready Made Garments</text>
+  <text x="110" y="172" text-anchor="middle" fill="#d8b574" font-family="Cairo, Tahoma, Arial, sans-serif" font-size="17" font-weight="700">إيجبت أباريل</text>
+  <line x1="66" y1="184" x2="154" y2="184" stroke="#c6964b" stroke-width="1.2"/>
+  <polygon points="110,179 115,184 110,189 105,184" fill="#e4c385"/>
+</svg></span>
+          <span class="brand-text">
+            <span class="wordmark" data-i18n="brand">إيجبت أباريل</span>
+            <span class="wordmark-sub">EGYPT APPAREL · Ready-Made Garments</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#departments" data-i18n="navBuild">ماذا نصنّع</a>
+        <a href="#process" data-i18n="navWork">كيف نعمل</a>
+        <a href="#quality" data-i18n="navQuality">الجودة</a>
+        <a href="#contact" data-i18n="navStart">ابدأ طلبك</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="header-phone" href="tel:+201030317740">010 3031 7740</a>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">English</button>
+        <a class="btn-quote" href="#contact" data-i18n="ctaQuote">اطلب عرض سعر</a>
+      </div>
+    </div>
+
+    <div class="drawer" id="siteDrawer">
+      <div class="drawer-inner">
+        <a href="#departments" data-i18n="navBuild">ماذا نصنّع</a>
+        <a href="#process" data-i18n="navWork">كيف نعمل</a>
+        <a href="#quality" data-i18n="navQuality">الجودة</a>
+        <a href="#story" data-i18n="navStory">قصتنا</a>
+        <a href="#contact" data-i18n="ctaQuote">اطلب عرض سعر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-takeover">
+      <div class="wrap hero-stage">
+        <div class="hero-copy reveal">
+          <h1 data-i18n="heroTitle">لماذا تُعد إيجبت أباريل شريك تصنيع مختلفًا؟</h1>
+          <p data-i18n="heroP1">
+            مصنع إيجبت أباريل متخصص في تصنيع الملابس الجاهزة للغير لصالح العلامات التجارية والمصممين في السوق المحلي والعالمي. بدل توزيع العينات والقص والحياكة والتشطيب على ورش متفرقة، تسير الطلبية تحت سقف واحد.
+          </p>
+          <p data-i18n="heroP2">
+            نجمع بين دقة الصناعة المصرية وتقنيات الإنتاج الحديثة — مع التزام واضح بجودة الخامات ودقة المقاسات والمواعيد.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-gold" href="#contact" data-i18n="ctaQuote">اطلب عرض سعر</a>
+            <a class="btn-ghost-light" href="#process" data-i18n="heroSecondBtn">مراحل الإنتاج</a>
+          </div>
+        </div>
+
+        <div class="hero-emblem-card reveal" style="--d: 80ms;">
+          <span class="hero-main-crest"><svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Egypt Apparel logo">
+  <circle cx="110" cy="110" r="106" fill="#0d261b" stroke="#d8b574" stroke-width="3"/>
+  <circle cx="110" cy="110" r="97" fill="none" stroke="#c6964b" stroke-width="1.4"/>
+  <path d="M72 95 A40 40 0 1 1 148 95" fill="none" stroke="#e4c385" stroke-width="3.2" stroke-linecap="round"/>
+  <polygon points="116,42 74,98 116,98" fill="#e2be78"/>
+  <polygon points="116,42 154,98 116,98" fill="#b4833f"/>
+  <g stroke="#0d261b" stroke-width="2">
+    <line x1="116" y1="64" x2="132" y2="64"/>
+    <line x1="116" y1="75" x2="139" y2="75"/>
+    <line x1="116" y1="86" x2="146" y2="86"/>
+  </g>
+  <path d="M58 102 Q92 84 128 97 Q148 104 164 96 Q142 112 108 107 Q80 103 58 102 Z" fill="#d8b574"/>
+  <path d="M62 106 Q95 92 132 103 Q148 107 162 101 Q138 114 104 110 Q78 108 62 106 Z" fill="#1d5b3e"/>
+  <text x="110" y="133" text-anchor="middle" fill="#e4c385" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16.5" font-weight="800" letter-spacing="1.2">EGYPT APPAREL</text>
+  <text x="110" y="149" text-anchor="middle" fill="#f3f1eb" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="9.2" font-weight="600">For Ready Made Garments</text>
+  <text x="110" y="172" text-anchor="middle" fill="#d8b574" font-family="Cairo, Tahoma, Arial, sans-serif" font-size="17" font-weight="700">إيجبت أباريل</text>
+  <line x1="66" y1="184" x2="154" y2="184" stroke="#c6964b" stroke-width="1.2"/>
+  <polygon points="110,179 115,184 110,189 105,184" fill="#e4c385"/>
+</svg></span>
+          <div>
+            <div class="hero-logo-ar">إيجبت أباريل</div>
+            <div class="hero-logo-en">EGYPT APPAREL</div>
+            <div class="hero-logo-sub">For Ready Made Garments</div>
+          </div>
+          <div class="hero-logo-tagline" data-i18n="heroTagline">
+            شريكك الإستراتيجي في تصنيع الجودة وتطوير العلامات التجارية العالمية والمحلية
+          </div>
+
+          <div class="hero-floor-strip">
+            <div class="hero-floor-thumb">
+              <img src="images/WhatsApp Image 2026-12-05 at 1.58.56 AM (1).jpeg" alt="صالة الحياكة الرئيسية في إيجبت أباريل" />
+            </div>
+            <div class="hero-floor-meta">
+              <strong data-i18n="heroCapL">صالة الحياكة الرئيسية</strong>
+              <span data-i18n="heroCapR">الباجور، المنوفية</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="departments">
+      <div class="wrap">
+        <h2 class="reveal" data-i18n="deptTitle">جانبان، ونظام إنتاج واحد</h2>
+
+        <div class="plants-grid">
+          <article class="plant-block reveal">
+            <figure class="photo">
+              <div class="photo-box">
+                <img src="images/WhatsApp Image 2026-12-05 at 1.58.59 AM (3).jpeg" alt="غرفة العينات" />
+              </div>
+              <figcaption>
+                <span data-i18n="side1CapL">غرفة العينات</span>
+                <span data-i18n="side1CapR">ما قبل الإنتاج</span>
+              </figcaption>
+            </figure>
+            <h3 data-i18n="side1Title">العينات والقص الرقمي</h3>
+            <p data-i18n="side1Body">
+              تُختبر التصاميم والمواصفات في غرفة العينات أولًا. وتضمن أنظمة التقطيع الرقمية دقة المقاسات وتقليل هدر الأقمشة قبل بدء التشغيل الكمي.
+            </p>
+          </article>
+
+          <article class="plant-block reveal" style="--d: 70ms;">
+            <figure class="photo">
+              <div class="photo-box">
+                <img src="images/WhatsApp Image 2026-12-05 at 1.58.57 AM.jpeg" alt="خطوط الحياكة" />
+              </div>
+              <figcaption>
+                <span data-i18n="side2CapL">خطوط الحياكة والتشطيب</span>
+                <span data-i18n="side2CapR">الإنتاج الكمي</span>
+              </figcaption>
+            </figure>
+            <h3 data-i18n="side2Title">الحياكة الصناعية والتشطيب</h3>
+            <p data-i18n="side2Body">
+              تعمل خطوط الإنتاج على الكاجوال والرياضي والرسمي وأزياء الأطفال والشباب، وتسلّم مباشرة إلى الأوديت والمكواة والتعبئة.
+            </p>
+          </article>
+        </div>
+
+        <p class="plants-closing reveal" data-i18n="deptClosing">
+          يتشارك الجانبان الإدارة ومعايير الخامات وجدول التسليم؛ فتتحرك الطلبية كمسار واحد لا كمحطات منفصلة.
+        </p>
+      </div>
+    </section>
+
+    <section class="band band-surface" id="process">
+      <div class="wrap">
+        <div class="process-head reveal">
+          <h2 data-i18n="procTitle">كيف تسير الطلبية داخل إيجبت أباريل</h2>
+          <div class="step-readout" id="stepReadout">المرحلة 01 / 05</div>
+        </div>
+
+        <div class="program-list">
+          <article class="program-row reveal is-current" data-step="01">
+            <div class="program-num">01</div>
+            <div>
+              <h3 data-i18n="s1Title">مراجعة التصميم والعينة</h3>
+              <p data-i18n="s1Body">
+                تحويل تصاميمكم وأفكاركم إلى قطع جاهزة تحمل علامتكم التجارية، ومراجعة الخامة والمقاس في غرفة العينات قبل القص الكمي.
+              </p>
+            </div>
+            <figure class="photo">
+              <div class="photo-box">
+                <img src="images/WhatsApp Image 2026-12-05 at 1.58.59 AM (3).jpeg" alt="غرفة العينات" />
+              </div>
+            </figure>
+          </article>
+
+          <article class="program-row reveal" data-step="02">
+            <div class="program-num">02</div>
+            <div>
+              <h3 data-i18n="s2Title">القص والتشكيل الدقيق</h3>
+              <p data-i18n="s2Body">
+                الاعتماد على أنظمة تقطيع رقمية لضبط المقاسات وتقليل الهدر في الأقمشة وتجهيز الحزم لخطوط التشغيل.
+              </p>
+            </div>
+            <figure class="photo">
+              <div class="photo-box">
+                <img src="images/WhatsApp Image 2026-12-05 at 1.58.56 AM.jpeg" alt="فرز وتجهيز الحزم" />
+              </div>
+            </figure>
+          </article>
+
+          <article class="program-row reveal" data-step="03">
+            <div class="program-num">03</div>
+            <div>
+              <h3 data-i18n="s3Title">الإنتاج والحياكة</h3>
+              <p data-i18n="s3Body">
+                تنفيذ الطلبيات المتوسطة والكبيرة عبر خطوط كاجوال ورياضي ورسمي وأطفال وشباب بمرونة في المواعيد.
+              </p>
+            </div>
+            <figure class="photo">
+              <div class="photo-box">
+                <img src="images/WhatsApp Image 2026-12-05 at 1.58.58 AM.jpeg" alt="خطوط الإنتاج" />
+              </div>
+            </figure>
+          </article>
+
+          <article class="program-row reveal" data-step="04">
+            <div class="program-num">04</div>
+            <div>
+              <h3 data-i18n="s4Title">الجودة والأوديت والمكواة</h3>
+              <p data-i18n="s4Body">
+                فحص شامل لكل قطعة، وتوجيه الملاحظات إلى مسار الإصلاحات، يليها الكي في قسم المكواة.
+              </p>
+            </div>
+            <figure class="photo">
+              <div class="photo-box">
+                <img src="images/WhatsApp Image 2026-12-05 at 1.58.58 AM (2).jpeg" alt="قسم الأوديت والإصلاحات" />
+              </div>
+            </figure>
+          </article>
+
+          <article class="program-row reveal" data-step="05">
+            <div class="program-num">05</div>
+            <div>
+              <h3 data-i18n="s5Title">التعبئة والتسليم</h3>
+              <p data-i18n="s5Body">
+                فرز المقاسات والتعبئة والتغليف الاحترافي لتكون الشحنة جاهزة للتحرك في الموعد المتفق عليه.
+              </p>
+            </div>
+            <figure class="photo">
+              <div class="photo-box">
+                <img src="images/WhatsApp Image 2026-12-05 at 1.58.59 AM (1).jpeg" alt="قسم التعبئة" />
+              </div>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-surface" id="quality">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 data-i18n="qTitle">الجودة</h2>
+          <p data-i18n="qP1">
+            نلتزم بالمعايير القياسية للخامات وثبات الألوان ومتانة الحياكة — مع أقسام واضحة للأوديت والإصلاحات وغرفة الفحص وقسم المكواة.
+          </p>
+          <p data-i18n="qP2">
+            الجودة في إيجبت أباريل ليست بوابة في نهاية الخط، بل طريقة تشغيل الخط نفسه.
+          </p>
+        </div>
+
+        <div class="points">
+          <div class="point reveal">
+            <h3 data-i18n="w1Title">خبرة احترافية</h3>
+            <p class="muted" data-i18n="w1Body">فريق متخصص في إدارة ورش ومصانع الملابس وخطوط الإنتاج التجارية.</p>
+          </div>
+          <div class="point reveal" style="--d: 40ms;">
+            <h3 data-i18n="w2Title">مرونة في الكميات</h3>
+            <p class="muted" data-i18n="w2Body">قدرة على تنفيذ الطلبيات المتوسطة والكبيرة بمرونة عالية في المواعيد.</p>
+          </div>
+          <div class="point reveal" style="--d: 80ms;">
+            <h3 data-i18n="w3Title">جودة لا تُعوّض</h3>
+            <p class="muted" data-i18n="w3Body">التزام بالمعايير القياسية للخامات وثبات الألوان ومتانة الحياكة.</p>
+          </div>
+          <div class="point reveal" style="--d: 120ms;">
+            <h3 data-i18n="w4Title">أسعار تنافسية</h3>
+            <p class="muted" data-i18n="w4Body">هيكل تسعير مدروس يمنح علامتكم التجارية هامش ربح تنافسي.</p>
+          </div>
+        </div>
+
+        <div class="zone-grid">
+          <figure class="photo reveal" data-lightbox data-cap-ar="غرفة فحص — Inspection Room" data-cap-en="Inspection Room — غرفة فحص">
+            <div class="photo-box">
+              <img src="images/WhatsApp Image 2026-12-05 at 1.58.59 AM (2).jpeg" alt="غرفة فحص" />
+            </div>
+            <figcaption>
+              <span data-i18n="z1L">غرفة فحص</span>
+              <span data-i18n="z1R">معاينة</span>
+            </figcaption>
+          </figure>
+          <figure class="photo reveal" style="--d: 50ms;" data-lightbox data-cap-ar="قسم المكواه — Ironing Department" data-cap-en="Ironing Department — قسم المكواه">
+            <div class="photo-box">
+              <img src="images/WhatsApp Image 2026-12-05 at 1.58.58 AM (1).jpeg" alt="قسم المكواه" />
+            </div>
+            <figcaption>
+              <span data-i18n="z2L">قسم المكواه</span>
+              <span data-i18n="z2R">كي وتشطيب</span>
+            </figcaption>
+          </figure>
+          <figure class="photo reveal" style="--d: 100ms;" data-lightbox data-cap-ar="قسم التعبئة — Packing Department" data-cap-en="Packing Department — قسم التعبئة">
+            <div class="photo-box">
+              <img src="images/WhatsApp Image 2026-12-05 at 1.58.59 AM.jpeg" alt="قسم التعبئة" />
+            </div>
+            <figcaption>
+              <span data-i18n="z3L">قسم التعبئة</span>
+              <span data-i18n="z3R">تجهيز للشحن</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-surface" id="iso">
+      <div class="wrap">
+        <div class="reveal">
+          <h2 data-i18n="isoTitle">شهادة الأيزو (ISO)</h2>
+          <p data-i18n="isoP1">
+            تعمل خطوط الإنتاج وفق نظام إدارة جودة موثّق يدعم الاتساق التشغيلي، وتتبع الخامات، والالتزام بالمعايير المعتمدة من العينة حتى التسليم.
+          </p>
+        </div>
+
+        <div class="iso-card reveal" style="--d: 60ms;">
+          <span class="iso-icon" aria-hidden="true">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ISO certification icon">
+              <circle cx="60" cy="60" r="54" fill="#123124" stroke="#c6964b" stroke-width="3"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#e4c385" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <polygon points="60,18 65,26 75,24 72,34 81,38 74,45 79,53 70,56 71,66 62,64 60,74 58,64 49,66 50,56 41,53 46,45 39,38 48,34 45,24 55,26" fill="none" stroke="#e4c385" stroke-width="1.6" stroke-linejoin="round" opacity="0.45"/>
+              <text x="60" y="64" text-anchor="middle" fill="#e4c385" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="1.5">ISO</text>
+              <line x1="34" y1="74" x2="86" y2="74" stroke="#c6964b" stroke-width="1.4"/>
+              <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.9">CERTIFIED</text>
+            </svg>
+          </span>
+          <div>
+            <h3 data-i18n="isoCardTitle">نظام إدارة الجودة والامتثال التشغيلي</h3>
+            <p data-i18n="isoCardBody">
+              توثيق إجراءات الفحص والمطابقة، وضبط مسار الجودة والأوديت والمكواة والتعبئة لتلبية متطلبات العملاء المحليين والدوليين.
+            </p>
+            <div class="iso-meta">
+              <span data-i18n="isoTag1">معايير جودة موثّقة</span>
+              <span data-i18n="isoTag2">تتبع من العينة للشحن</span>
+              <span data-i18n="isoTag3">جاهزية للتصدير والسوق المحلي</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-story" id="story">
+      <div class="wrap reveal">
+        <h2 data-i18n="storyTitle">قصتنا</h2>
+        <p data-i18n="storyBody">
+          شريكك الإستراتيجي في تصنيع الجودة وتطوير العلامات التجارية العالمية والمحلية — بجمع دقة الصناعة المصرية مع إدارة إنتاج منظمة من العينة حتى الشحن.
+        </p>
+        <p class="story-close" data-i18n="storyClose">هكذا نعمل.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="footer-crest"><svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Egypt Apparel logo">
+  <circle cx="110" cy="110" r="106" fill="#0d261b" stroke="#d8b574" stroke-width="3"/>
+  <circle cx="110" cy="110" r="97" fill="none" stroke="#c6964b" stroke-width="1.4"/>
+  <path d="M72 95 A40 40 0 1 1 148 95" fill="none" stroke="#e4c385" stroke-width="3.2" stroke-linecap="round"/>
+  <polygon points="116,42 74,98 116,98" fill="#e2be78"/>
+  <polygon points="116,42 154,98 116,98" fill="#b4833f"/>
+  <g stroke="#0d261b" stroke-width="2">
+    <line x1="116" y1="64" x2="132" y2="64"/>
+    <line x1="116" y1="75" x2="139" y2="75"/>
+    <line x1="116" y1="86" x2="146" y2="86"/>
+  </g>
+  <path d="M58 102 Q92 84 128 97 Q148 104 164 96 Q142 112 108 107 Q80 103 58 102 Z" fill="#d8b574"/>
+  <path d="M62 106 Q95 92 132 103 Q148 107 162 101 Q138 114 104 110 Q78 108 62 106 Z" fill="#1d5b3e"/>
+  <text x="110" y="133" text-anchor="middle" fill="#e4c385" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16.5" font-weight="800" letter-spacing="1.2">EGYPT APPAREL</text>
+  <text x="110" y="149" text-anchor="middle" fill="#f3f1eb" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="9.2" font-weight="600">For Ready Made Garments</text>
+  <text x="110" y="172" text-anchor="middle" fill="#d8b574" font-family="Cairo, Tahoma, Arial, sans-serif" font-size="17" font-weight="700">إيجبت أباريل</text>
+  <line x1="66" y1="184" x2="154" y2="184" stroke="#c6964b" stroke-width="1.2"/>
+  <polygon points="110,179 115,184 110,189 105,184" fill="#e4c385"/>
+</svg></span>
+            <div>
+              <strong data-i18n="brand">إيجبت أباريل</strong>
+              <span>EGYPT APPAREL · For Ready Made Garments</span>
+            </div>
+          </div>
+
+          <h2 data-i18n="footContact">تواصل معنا</h2>
+          <ul class="footer-items">
+            <li>مصر - المنوفية - الباجور - بير شمس (ميجا مول سابقا)</li>
+            <li><a class="ltr-val" href="tel:+201030317740">010 3031 7740</a></li>
+            <li><a class="ltr-val" href="tel:+201115931593">011 1593 1593</a></li>
+            <li><a class="ltr-val" href="mailto:info@egypt-apparel.com">info@egypt-apparel.com</a></li>
+            <li><a class="ltr-val" href="https://www.egypt-apparel.com">www.egypt-apparel.com</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 data-i18n="footLinks">روابط سريعة</h2>
+          <ul class="footer-items">
+            <li><a href="#departments" data-i18n="navBuild">ماذا نصنّع</a></li>
+            <li><a href="#process" data-i18n="navWork">كيف نعمل</a></li>
+            <li><a href="#quality" data-i18n="navQuality">الجودة</a></li>
+            <li><a href="#story" data-i18n="navStory">قصتنا</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footBrand">إيجبت أباريل للملابس الجاهزة</span>
+        <span data-i18n="footCopy">جميع الحقوق محفوظة 2026.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">صورة القسم</span>
+        <button class="lightbox-close" id="lightboxClose" type="button" data-i18n="close">إغلاق</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const i18n = {
+        ar: {
+          title: "كيف نعمل | تصنيع الملابس الجاهزة | إيجبت أباريل",
+          menu: "القائمة",
+          brand: "إيجبت أباريل",
+          navBuild: "ماذا نصنّع",
+          navWork: "كيف نعمل",
+          navQuality: "الجودة",
+          navStory: "قصتنا",
+          navStart: "ابدأ طلبك",
+          ctaQuote: "اطلب عرض سعر",
+          heroSecondBtn: "مراحل الإنتاج",
+          heroTitle: "لماذا تُعد إيجبت أباريل شريك تصنيع مختلفًا؟",
+          heroP1: "مصنع إيجبت أباريل متخصص في تصنيع الملابس الجاهزة للغير لصالح العلامات التجارية والمصممين في السوق المحلي والعالمي. بدل توزيع العينات والقص والحياكة والتشطيب على ورش متفرقة، تسير الطلبية تحت سقف واحد.",
+          heroP2: "نجمع بين دقة الصناعة المصرية وتقنيات الإنتاج الحديثة — مع التزام واضح بجودة الخامات ودقة المقاسات والمواعيد.",
+          heroTagline: "شريكك الإستراتيجي في تصنيع الجودة وتطوير العلامات التجارية العالمية والمحلية",
+          heroCapL: "صالة الحياكة الرئيسية",
+          heroCapR: "الباجور، المنوفية",
+          deptTitle: "جانبان، ونظام إنتاج واحد",
+          side1CapL: "غرفة العينات",
+          side1CapR: "ما قبل الإنتاج",
+          side1Title: "العينات والقص الرقمي",
+          side1Body: "تُختبر التصاميم والمواصفات في غرفة العينات أولًا. وتضمن أنظمة التقطيع الرقمية دقة المقاسات وتقليل هدر الأقمشة قبل بدء التشغيل الكمي.",
+          side2CapL: "خطوط الحياكة والتشطيب",
+          side2CapR: "الإنتاج الكمي",
+          side2Title: "الحياكة الصناعية والتشطيب",
+          side2Body: "تعمل خطوط الإنتاج على الكاجوال والرياضي والرسمي وأزياء الأطفال والشباب، وتسلّم مباشرة إلى الأوديت والمكواة والتعبئة.",
+          deptClosing: "يتشارك الجانبان الإدارة ومعايير الخامات وجدول التسليم؛ فتتحرك الطلبية كمسار واحد لا كمحطات منفصلة.",
+          procTitle: "كيف تسير الطلبية داخل إيجبت أباريل",
+          s1Title: "مراجعة التصميم والعينة",
+          s1Body: "تحويل تصاميمكم وأفكاركم إلى قطع جاهزة تحمل علامتكم التجارية، ومراجعة الخامة والمقاس في غرفة العينات قبل القص الكمي.",
+          s2Title: "القص والتشكيل الدقيق",
+          s2Body: "الاعتماد على أنظمة تقطيع رقمية لضبط المقاسات وتقليل الهدر في الأقمشة وتجهيز الحزم لخطوط التشغيل.",
+          s3Title: "الإنتاج والحياكة",
+          s3Body: "تنفيذ الطلبيات المتوسطة والكبيرة عبر خطوط كاجوال ورياضي ورسمي وأطفال وشباب بمرونة في المواعيد.",
+          s4Title: "الجودة والأوديت والمكواة",
+          s4Body: "فحص شامل لكل قطعة، وتوجيه الملاحظات إلى مسار الإصلاحات، يليها الكي في قسم المكواة.",
+          s5Title: "التعبئة والتسليم",
+          s5Body: "فرز المقاسات والتعبئة والتغليف الاحترافي لتكون الشحنة جاهزة للتحرك في الموعد المتفق عليه.",
+          qTitle: "الجودة",
+          qP1: "نلتزم بالمعايير القياسية للخامات وثبات الألوان ومتانة الحياكة — مع أقسام واضحة للأوديت والإصلاحات وغرفة الفحص وقسم المكواة.",
+          qP2: "الجودة في إيجبت أباريل ليست بوابة في نهاية الخط، بل طريقة تشغيل الخط نفسه.",
+          w1Title: "خبرة احترافية",
+          w1Body: "فريق متخصص في إدارة ورش ومصانع الملابس وخطوط الإنتاج التجارية.",
+          w2Title: "مرونة في الكميات",
+          w2Body: "قدرة على تنفيذ الطلبيات المتوسطة والكبيرة بمرونة عالية في المواعيد.",
+          w3Title: "جودة لا تُعوّض",
+          w3Body: "التزام بالمعايير القياسية للخامات وثبات الألوان ومتانة الحياكة.",
+          w4Title: "أسعار تنافسية",
+          w4Body: "هيكل تسعير مدروس يمنح علامتكم التجارية هامش ربح تنافسي.",
+          z1L: "غرفة فحص",
+          z1R: "معاينة",
+          z2L: "قسم المكواه",
+          z2R: "كي وتشطيب",
+          z3L: "قسم التعبئة",
+          z3R: "تجهيز للشحن",
+          isoTitle: "شهادة الأيزو (ISO)",
+          isoP1: "تعمل خطوط الإنتاج وفق نظام إدارة جودة موثّق يدعم الاتساق التشغيلي، وتتبع الخامات، والالتزام بالمعايير المعتمدة من العينة حتى التسليم.",
+          isoCardTitle: "نظام إدارة الجودة والامتثال التشغيلي",
+          isoCardBody: "توثيق إجراءات الفحص والمطابقة، وضبط مسار الجودة والأوديت والمكواة والتعبئة لتلبية متطلبات العملاء المحليين والدوليين.",
+          isoTag1: "معايير جودة موثّقة",
+          isoTag2: "تتبع من العينة للشحن",
+          isoTag3: "جاهزية للتصدير والسوق المحلي",
+          storyTitle: "قصتنا",
+          storyBody: "شريكك الإستراتيجي في تصنيع الجودة وتطوير العلامات التجارية العالمية والمحلية — بجمع دقة الصناعة المصرية مع إدارة إنتاج منظمة من العينة حتى الشحن.",
+          storyClose: "هكذا نعمل.",
+          footContact: "تواصل معنا",
+          footLinks: "روابط سريعة",
+          footBrand: "إيجبت أباريل للملابس الجاهزة",
+          footCopy: "جميع الحقوق محفوظة 2026.",
+          close: "إغلاق"
+        },
+        en: {
+          title: "How We Work | Ready-Made Garment Manufacturing | Egypt Apparel",
+          menu: "Menu",
+          brand: "Egypt Apparel",
+          navBuild: "What We Build",
+          navWork: "How We Work",
+          navQuality: "Quality",
+          navStory: "Our Story",
+          navStart: "Start a Program",
+          ctaQuote: "Request a Quote",
+          heroSecondBtn: "Production Stages",
+          heroTitle: "Why is Egypt Apparel a different kind of partner?",
+          heroP1: "Egypt Apparel is a contract manufacturer of ready-made garments for local and international brands and designers. Instead of splitting sampling, cutting, sewing, and finishing across separate workshops, orders run under one roof.",
+          heroP2: "We pair Egyptian garment craftsmanship with modern production lines — built around material standards, size accuracy, and committed dates.",
+          heroTagline: "Your strategic partner in manufacturing quality and developing global and local brands",
+          heroCapL: "Main sewing floor",
+          heroCapR: "El-Bagour, Menoufia",
+          deptTitle: "Two sides, one production system",
+          side1CapL: "Sample Room",
+          side1CapR: "Pre-production",
+          side1Title: "Sampling & digital cutting",
+          side1Body: "Designs and specs are proved out in the sample room first. Digital cutting keeps dimensions accurate across sizes and reduces fabric waste before bulk work starts.",
+          side2CapL: "Sewing & finishing floor",
+          side2CapR: "Bulk output",
+          side2Title: "Industrial sewing & finishing",
+          side2Body: "Production lines handle casual, sportswear, formal wear, and clothing for children and youth — feeding straight into audit, ironing, and packing.",
+          deptClosing: "Both sides share floor management, material standards, and delivery commitments; an order moves as one sequence, not separate handoffs.",
+          procTitle: "How a program runs at Egypt Apparel",
+          s1Title: "Design & sample review",
+          s1Body: "Turning your designs and ideas into finished garments under your label, checking fabric and sizing in the sample room before bulk cutting.",
+          s2Title: "Precision cutting",
+          s2Body: "Digital cutting holds accurate dimensions across sizes, reduces fabric waste, and feeds clean bundles to sewing.",
+          s3Title: "Production",
+          s3Body: "Medium and large orders run across casual, sportswear, formal, and youth/children's lines with schedule flexibility.",
+          s4Title: "Quality, audit & ironing",
+          s4Body: "Piece-by-piece checks with repair routing, followed by full pressing in the ironing department.",
+          s5Title: "Packing & delivery",
+          s5Body: "Size sorting and shipment-ready packaging scheduled around agreed delivery dates.",
+          qTitle: "Quality",
+          qP1: "Raw-material standards, color fastness, and durable stitching are backed by dedicated audit, repairs, an enclosed inspection room, and ironing.",
+          qP2: "Quality at Egypt Apparel isn't a gate at the end of the line. It's how we run the line.",
+          w1Title: "Professional expertise",
+          w1Body: "A specialized team experienced in managing garment workshops, factories, and commercial lines.",
+          w2Title: "Flexible quantities",
+          w2Body: "Built to fulfill medium and large orders with practical timeline flexibility.",
+          w3Title: "Unrivaled quality",
+          w3Body: "Adherence to raw-material specs, color fastness, and durable stitching.",
+          w4Title: "Competitive pricing",
+          w4Body: "A considered pricing structure designed to protect your brand's margin.",
+          z1L: "Inspection Room",
+          z1R: "Check",
+          z2L: "Ironing Department",
+          z2R: "Pressing",
+          z3L: "Packing Department",
+          z3R: "Ship-ready",
+          isoTitle: "ISO Certification",
+          isoP1: "Production lines operate under a documented quality management system supporting operational consistency, material traceability, and adherence to standards from sample to dispatch.",
+          isoCardTitle: "Quality Management & Operational Compliance",
+          isoCardBody: "Documented inspection and conformance procedures across audit, repairs, ironing, and packing to meet local and international buyer requirements.",
+          isoTag1: "Documented quality standards",
+          isoTag2: "Sample-to-shipment traceability",
+          isoTag3: "Local & export ready",
+          storyTitle: "Our story",
+          storyBody: "Your strategic partner in manufacturing quality and developing global and local brands — pairing Egyptian textile craft with organized execution from sample to dispatch.",
+          storyClose: "That's how we work.",
+          footContact: "Get in touch with us",
+          footLinks: "Quick Links",
+          footBrand: "Egypt Apparel — For Ready-Made Garments",
+          footCopy: "Copyright 2026. All Rights Reserved.",
+          close: "Close"
+        }
+      };
+
+      let lang = "ar";
+      let activeStep = "01";
+
+      const header = document.getElementById("siteHeader");
+      const progress = document.getElementById("scrollProgress");
+      const menuToggle = document.getElementById("menuToggle");
+      const drawer = document.getElementById("siteDrawer");
+      const langToggle = document.getElementById("langToggle");
+      const readout = document.getElementById("stepReadout");
+      const steps = Array.from(document.querySelectorAll(".program-row[data-step]"));
+      const navLinks = Array.from(document.querySelectorAll(".primary-nav a[href^='#']"));
+
+      function updateReadout() {
+        readout.textContent = lang === "ar"
+          ? "المرحلة " + activeStep + " / 05"
+          : "Stage " + activeStep + " / 05";
+      }
+
+      function setActiveNav(id) {
+        navLinks.forEach(function (a) {
+          const match = Boolean(id) && a.getAttribute("href") === id;
+          a.classList.toggle("is-active", match);
+          if (match) {
+            a.setAttribute("aria-current", "page");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function syncActiveNav() {
+        const marker = window.scrollY + header.offsetHeight + 120;
+        let currentId = "";
+        navLinks.forEach(function (a) {
+          const href = a.getAttribute("href");
+          const target = href ? document.querySelector(href) : null;
+          if (target && target.offsetTop <= marker) {
+            currentId = href;
+          }
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          const last = navLinks[navLinks.length - 1];
+          if (last) currentId = last.getAttribute("href") || currentId;
+        }
+        setActiveNav(currentId);
+      }
+
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+        document.title = i18n[next].title;
+        langToggle.textContent = next === "ar" ? "English" : "العربية";
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (i18n[next][key] !== undefined) {
+            el.textContent = i18n[next][key];
+          }
+        });
+        updateReadout();
+      }
+
+      langToggle.addEventListener("click", function () {
+        applyLang(lang === "ar" ? "en" : "ar");
+      });
+
+      function updateScrollUI() {
+        const y = window.scrollY;
+        header.classList.toggle("is-scrolled", y > 8);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+        syncActiveNav();
+      }
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      navLinks.forEach(function (a) {
+        a.addEventListener("click", function () {
+          setActiveNav(a.getAttribute("href") || "");
+        });
+      });
+
+      menuToggle.addEventListener("click", function () {
+        const open = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!open));
+        drawer.classList.toggle("is-open", !open);
+      });
+
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          menuToggle.setAttribute("aria-expanded", "false");
+          drawer.classList.remove("is-open");
+        });
+      });
+
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            revealIO.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { revealIO.observe(el); });
+
+        const stepIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            activeStep = entry.target.getAttribute("data-step") || "01";
+            steps.forEach(function (s) {
+              s.classList.toggle("is-current", s === entry.target);
+            });
+            updateReadout();
+          });
+        }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 });
+        steps.forEach(function (s) { stepIO.observe(s); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+      }
+
+      document.querySelectorAll("[data-lightbox]").forEach(function (fig) {
+        fig.addEventListener("click", function () {
+          const img = fig.querySelector("img");
+          if (!img) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightboxCaption.textContent = lang === "ar"
+            ? (fig.getAttribute("data-cap-ar") || img.alt)
+            : (fig.getAttribute("data-cap-en") || img.alt);
+          lightbox.classList.add("is-open");
+        });
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
